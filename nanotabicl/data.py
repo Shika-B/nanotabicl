@@ -27,7 +27,9 @@ class PriorDataset(IterableDataset):
         cfg = self.cfg
         n_rows = rand_size(cfg.min_seq_len, cfg.max_seq_len, cfg.log_seq_len)
         n_train = int(np.clip(n_rows * np.random.uniform(cfg.min_train_frac, cfg.max_train_frac), 1, n_rows - 1))
-        n_features = rand_size(cfg.min_features, cfg.max_features, cfg.log_n_features)
+        # fewer features for long datasets, as in the official prior (adjust_max_features)
+        cap = next((c for rows, c in [(50_000, 20), (40_000, 30), (30_000, 40), (20_000, 60), (10_240, 80)] if n_rows > rows), cfg.max_features)
+        n_features = rand_size(cfg.min_features, min(cap, cfg.max_features), cfg.log_n_features)
         xs, ys = zip(*[self.sample_dataset(n_rows, n_train, n_features) for _ in range(cfg.micro_batch_size)])
         return torch.stack(xs), torch.stack(ys), n_train
 
