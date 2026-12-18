@@ -20,9 +20,6 @@ Compared to [nanoTabPFN](https://github.com/automl/nanoTabPFN),
 - we provide a minimal pre-training loop, but not the distributed and memory-optimized training system from the
   full repository.
 
-Note that this repo uses LayerNorm with bias, which is used by the classification checkpoint of TabICLv2,
-while the regression checkpoint of TabICLv2 uses LayerNorm without bias.
-
 ## Model usage
 
 ```python

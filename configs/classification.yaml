@@ -18,7 +18,7 @@ model:
 data:
   task: classification
   max_classes: 10
-  micro_batch_size: 4
+  micro_batch_size: 4 
   min_seq_len: 1024
   max_seq_len: 1024
   log_seq_len: true
@@ -32,8 +32,9 @@ data:
   num_workers: -1
 optim:
   max_steps: 500000
-  accum_steps: 16
   lr: 8.0e-4
+  # accum_steps*micro_batch_size=batch_size
+  accum_steps: 16
   weight_decay: 0.01
   momentum: 0.9
   matched_adamw_rms: 0.2
