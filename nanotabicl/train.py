@@ -55,6 +55,8 @@ def train(cfg: Config) -> NanoTabICLv2:
     if os.path.exists(ckpt_path):
         ckpt = torch.load(ckpt_path, map_location=device, weights_only=False)
         model.load_state_dict(ckpt["model"])
+        if cfg.init_from and ckpt["config"]["init_from"] != cfg.init_from:
+            raise ValueError(f"{ckpt_path} belongs to another run, use a new out_dir to start from {cfg.init_from}")
         optimizer.load_state_dict(ckpt["optimizer"])
         step = ckpt["step"]
         print(f"Resuming from {ckpt_path} at step {step}")
